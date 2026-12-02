@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaxsunLight</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="16" cy="16" r="6" fill="url(#g)"/>
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a855f7"/>
+              <stop offset="1" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <h1>MaxsunLight</h1>
+          <p data-i18n="tagline">铭瑄主板灯效控制 · 直连模式</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="langBtn" class="ghost" type="button" title="Language">EN</button>
+        <button id="quitBtn" class="ghost danger" type="button" data-i18n="quit">退出程序</button>
+      </div>
+    </header>
+
+    <section class="statusbar">
+      <div class="status-item">
+        <span class="dot" id="serviceDot"></span>
+        <span class="label" data-i18n="service">服务</span>
+        <strong id="serviceText">—</strong>
+      </div>
+      <div class="status-item">
+        <span class="label" data-i18n="port">控制端口</span>
+        <strong id="portText">—</strong>
+      </div>
+      <div class="status-item">
+        <span class="label" data-i18n="rights">权限</span>
+        <strong id="elevText">—</strong>
+      </div>
+      <div class="status-item">
+        <span class="label" data-i18n="autoStart">开机自启</span>
+        <label class="switch small">
+          <input type="checkbox" id="autoStartToggle">
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="status-item grow">
+        <span class="label" data-i18n="dataPath">配置目录</span>
+        <code id="dataPath">—</code>
+      </div>
+    </section>
+
+    <div id="notice" class="notice hidden"></div>
+
+    <section class="toolbar">
+      <button id="applyBtn" class="primary" type="button" data-i18n="apply">应用并保存</button>
+      <button id="scanBtn" type="button" data-i18n="scan">扫描设备</button>
+      <button id="refreshBtn" type="button" data-i18n="refresh">刷新状态</button>
+      <label class="check">
+        <input type="checkbox" id="stopAfterToggle">
+        <span data-i18n="stopAfter">应用后停止服务（CPU 0%）</span>
+      </label>
+      <span class="spacer"></span>
+      <button id="serviceBtn" type="button" data-i18n="stopService">停止服务</button>
+    </section>
+
+    <main>
+      <div class="section-head">
+        <h2 data-i18n="devices">灯效设备</h2>
+        <span id="deviceCount" class="muted">0</span>
+        <span class="hint" data-i18n="hint">取消勾选 = 关闭该设备的灯</span>
+      </div>
+
+      <div id="deviceGrid" class="grid"></div>
+
+      <div id="emptyState" class="empty hidden">
+        <p data-i18n="empty">还没有设备数据。先点「扫描设备」读取主板和内存的灯珠。</p>
+        <button id="emptyScanBtn" class="primary" type="button" data-i18n="scan">扫描设备</button>
+      </div>
+
+      <details class="logbox">
+        <summary><span data-i18n="log">运行日志</span> <span id="logMeta" class="muted"></span></summary>
+        <pre id="log"></pre>
+      </details>
+    </main>
+
+    <footer>
+      <span>MaxsunLight <span id="version">—</span></span>
+      <span class="muted" data-i18n="footer">与铭瑄 MaxsunSync 服务通信，不启动图形主程序。仅在本机 127.0.0.1 上监听。</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
