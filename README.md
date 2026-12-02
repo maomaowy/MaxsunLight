@@ -2,6 +2,8 @@
 
 ![CI](https://github.com/maomaowy/MaxsunLight/actions/workflows/ci.yml/badge.svg)
 
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 **A local web UI for MAXSUN motherboard and RAM lighting — without the vendor app's CPU overhead.**
 
 MaxsunLight talks directly to the local MAXSUN Sync 2 service, pushes a static
@@ -12,6 +14,20 @@ instead of the usual 2–4%.
 ![MaxsunLight web UI](docs/screenshot.png)
 
 > Unofficial community project. Not affiliated with MAXSUN. Use at your own risk.
+
+## 中文简介
+
+MaxsunLight 用浏览器界面取代铭瑄官方灯控 `MaxsunSync2`：直接向本机的
+`MaxsunSyncService`（TCP 5150）下发一帧静态灯效，然后停掉服务。
+
+- **开机自启**：注册 `MaxsunLight (Boot)` 计划任务，以 SYSTEM 身份在登录前运行，
+  不再受主程序 `requireAdministrator` 清单和 UAC 限制。
+- **0% CPU**：灯效下发后服务停止（官方 GUI 常驻时约占 2–4% CPU）。
+- **逐设备控制**：主板灯带和每条内存都可以单独开关、改颜色、调亮度。
+- **零依赖**：只用 Windows 自带的 PowerShell 5.1，不需要 Node.js 或编译。
+
+快速开始：双击 `MaxsunLight.cmd` → 扫描设备 → 选颜色 → 应用并保存。
+完整中文说明见 [README.zh-CN.md](README.zh-CN.md)。
 
 ## Why this exists
 

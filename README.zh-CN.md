@@ -2,6 +2,8 @@
 
 ![CI](https://github.com/maomaowy/MaxsunLight/actions/workflows/ci.yml/badge.svg)
 
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 **用浏览器控制铭瑄主板 / 内存灯效 —— 不再忍受铭瑄灯控的 CPU 占用。**
 
 MaxsunLight 直接和本机的铭瑄 MaxsunSync 2 服务通信，给每个灯效设备推送一帧静态灯效，
