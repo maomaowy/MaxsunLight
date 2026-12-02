@@ -252,6 +252,11 @@ Issues and pull requests are welcome. Please keep the project dependency-free
 PR. If your board enumerates differently, attach the output of
 `MaxsunLight.ps1 -Mode Scan` and the relevant `capab` XML.
 
+## Mirrors
+
+- GitHub (primary): <https://github.com/maomaowy/MaxsunLight>
+- Gitee (mirror for mainland China): <https://gitee.com/banjiu-wuyi/MaxsunLight>
+
 ## License
 
 [MIT](LICENSE)

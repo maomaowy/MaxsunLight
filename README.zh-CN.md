@@ -189,6 +189,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Version 1.0.0
 `tools\Test-Parse.ps1`。如果你的主板枚举结果不同，请附上
 `MaxsunLight.ps1 -Mode Scan` 的输出和相关 `capab` XML。
 
+## 镜像仓库
+
+- GitHub（主仓库）：<https://github.com/maomaowy/MaxsunLight>
+- Gitee（国内镜像）：<https://gitee.com/banjiu-wuyi/MaxsunLight>
+
 ## 许可证
 
 [MIT](LICENSE)
